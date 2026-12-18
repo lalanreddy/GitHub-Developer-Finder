@@ -1,0 +1,1 @@
+const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('public','dist',{recursive:true});fs.copyFileSync('src/app.js','dist/app.js');for(const [pkg,file] of [['react','react'],['react-dom','react-dom']]){const p=`node_modules/${pkg}/umd/${file}.production.min.js`;if(fs.existsSync(p))fs.copyFileSync(p,`dist/vendor/${file}.js`)}
